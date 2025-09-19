@@ -1,0 +1,98 @@
+@LogiTrack_HostAddress = http://localhost:5230
+@LogiTrack_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibWFuYWdlckBsb2dpdHJhY2suY29tIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoibWFuYWdlckBsb2dpdHJhY2suY29tIiwiZXhwIjoxNzU4MjM5MDIyLCJpc3MiOiJMb2dpVHJhY2tBUEkiLCJhdWQiOiJMb2dpVHJhY2tBUElVc2VycyJ9.1avuhB8AzYiLnbdfntWJUpKdt0RNgDx1Tmk2BaKOBU0
+
+
+### REGISTER A NEW USER ###
+POST {{LogiTrack_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "manager@logitrack.com",
+  "password": "StrongP@ssword1"
+}
+
+###
+
+### LOGIN AND GET JWT TOKEN ###
+POST {{LogiTrack_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "manager@logitrack.com",
+  "password": "StrongP@ssword1"
+}
+
+### 
+# Copy the token from the response for Authorization in protected routes
+
+
+
+### GET ALL ORDERS (PROTECTED) ###
+GET {{LogiTrack_HostAddress}}/api/order
+Accept: application/json
+Authorization: Bearer {{LogiTrack_Token}}
+
+###
+
+### POST A NEW ORDER (PROTECTED, ROLE MANAGER) ###
+POST {{LogiTrack_HostAddress}}/api/Order
+Content-Type: application/json
+Authorization: Bearer {{LogiTrack_Token}}
+
+{
+  "customerName": "Samir",
+  "datePlaced": "2025-09-18T14:30:00",
+  "items": [
+    {
+      "name": "Forklift",
+      "quantity": 2,
+      "location": "Warehouse B"
+    },
+    {
+      "name": "Hand Truck",
+      "quantity": 5,
+      "location": "Warehouse C"
+    }
+  ]
+}
+
+###
+
+### GET AN ORDER (PROTECTED, ROLE MANAGER) ###
+GET {{LogiTrack_HostAddress}}/api/order/1
+Authorization: Bearer {{LogiTrack_Token}}
+Accept: application/json
+
+###
+
+### DELETE AN ORDER (PROTECTED, ROLE MANAGER) ###
+DELETE {{LogiTrack_HostAddress}}/api/order/1
+Authorization: Bearer {{LogiTrack_Token}}
+Accept: application/json
+
+###
+
+### GET ALL INVENTORY ITEMS (PROTECTED) ###
+GET {{LogiTrack_HostAddress}}/api/inventory
+Accept: application/json
+Authorization: Bearer {{LogiTrack_Token}}
+
+###
+
+### POST A NEW INVENTORY ITEM (PROTECTED, ROLE MANAGER) ###
+POST {{LogiTrack_HostAddress}}/api/inventory
+Content-Type: application/json
+Authorization: Bearer {{LogiTrack_Token}}
+
+{
+  "name": "Pallet Jack",
+  "quantity": 10,
+  "location": "Warehouse A"
+}
+
+###
+
+### DELETE AN INVENTORY ITEM (PROTECTED, ROLE MANAGER) ###
+DELETE {{LogiTrack_HostAddress}}/api/inventory/1
+Authorization: Bearer {{LogiTrack_Token}}
+Accept: application/json
